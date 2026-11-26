@@ -1,0 +1,75 @@
+# B2B, Security & Regulatory Intelligence MCP Server
+
+[![Glama MCP Server](https://glama.ai/mcp/servers/cadehockley-dot/b2b-security-regulatory-intel-mcp/badge.svg)](https://glama.ai/mcp/servers)
+
+Zero-dependency Python Model Context Protocol (MCP) server bridging AI agents (Claude Desktop, Cursor, Windsurf, Cline, n8n) directly to **5 live public Apify Store Actors** by [`the_magic_dragon`](https://apify.com/the_magic_dragon).
+
+> **Hosted MCP Option (No Local Docker/Python Needed):**
+> Connect directly via Apify's hosted MCP gateway:
+> `https://mcp.apify.com/?actors=the_magic_dragon/b2b-email-deliverability-mcp,the_magic_dragon/web-security-tls-headers-mcp,the_magic_dragon/sec-edgar-filings-mcp,the_magic_dragon/au-domain-entity-rdap-mcp,the_magic_dragon/au-asx-gov-filings-mcp`
+
+---
+
+## Available Tools & Live Apify Store Actors
+
+| MCP Tool Name | Live Apify Actor Page | Pay-per-Event Pricing | What It Does |
+|---|---|---|---|
+| `audit_email_deliverability` | [B2B Email Deliverability & DNS Security Audit](https://apify.com/the_magic_dragon/b2b-email-deliverability-mcp) | `US$0.004` / valid domain | MX provider detection, true recursive RFC 7208 SPF lookups (10-lookup ceiling), DKIM selectors, DMARC alignment, MTA-STS, TLS-RPT, and BIMI scoring (`0–100`). |
+| `audit_web_security_tls` | [Web Security, TLS Certificate & HTTP Headers Audit](https://apify.com/the_magic_dragon/web-security-tls-headers-mcp) | `US$0.004` / valid host | SNI TLS protocol/cipher & certificate expiry, HSTS/CSP/XFO/XCTO/Referrer-Policy/Permissions-Policy headers, `security.txt`, and DNS CAA posture (`A+`–`F`). |
+| `fetch_sec_edgar_filings` | [SEC EDGAR Corporate Filings & 8-K Items](https://apify.com/the_magic_dragon/sec-edgar-filings-mcp) | `US$0.005` / filing item | Ticker/CIK resolution and rate-limited US 10-K, 10-Q, and 8-K filings with mapped Item descriptions and Archive document URLs. |
+| `enrich_au_domain_rdap` | [AU Domain Entity & RDAP Intelligence](https://apify.com/the_magic_dragon/au-domain-entity-rdap-mcp) | `US$0.006` / valid domain | Official IANA/auDA RDAP lookups + MX/NS/SPF DNS fingerprints for `.au` and global domains. |
+| `fetch_au_asx_gov_filings` | [AU ASX Filings & Gov Tenders/Datasets](https://apify.com/the_magic_dragon/au-asx-gov-filings-mcp) | `US$0.005` / item | ASX company announcements (`asx_announcements`) and Australian WA/QLD/Federal CKAN procurement datasets (`gov_tenders_datasets`). |
+
+*Malformed or invalid inputs emit structured diagnostic errors and are not billed an event charge.*
+
+---
+
+## Quick Start
+
+### Option 1: Hosted Apify MCP (Zero Setup)
+
+```json
+{
+  "mcpServers": {
+    "b2b-security-regulatory-intel": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.apify.com/?actors=the_magic_dragon/b2b-email-deliverability-mcp,the_magic_dragon/web-security-tls-headers-mcp,the_magic_dragon/sec-edgar-filings-mcp,the_magic_dragon/au-domain-entity-rdap-mcp,the_magic_dragon/au-asx-gov-filings-mcp",
+        "--header",
+        "Authorization: Bearer ${APIFY_TOKEN}"
+      ]
+    }
+  }
+}
+```
+
+### Option 2: Run This Stdio Bridge Locally (Python 3.12+ Stdlib Only)
+
+```json
+{
+  "mcpServers": {
+    "b2b-security-regulatory-intel": {
+      "command": "python3",
+      "args": ["/absolute/path/to/server.py"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
+```
+
+### Option 3: Docker
+
+```bash
+docker build -t b2b-security-regulatory-intel-mcp .
+docker run -i --rm -e APIFY_TOKEN="YOUR_APIFY_API_TOKEN" b2b-security-regulatory-intel-mcp
+```
+
+---
+
+## License
+
+MIT — see [LICENSE](./LICENSE). Listed on [Glama MCP Servers](https://glama.ai/mcp/servers).
