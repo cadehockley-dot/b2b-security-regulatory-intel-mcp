@@ -1,6 +1,6 @@
 # B2B, Security & Regulatory Intelligence MCP Server
 
-[![Glama MCP Server](https://glama.ai/mcp/servers/cadehockley-dot/b2b-security-regulatory-intel-mcp/badge.svg)](https://glama.ai/mcp/servers)
+[![b2b-security-regulatory-intel-mcp MCP server](https://glama.ai/mcp/servers/cadehockley-dot/b2b-security-regulatory-intel-mcp/badges/score.svg)](https://glama.ai/mcp/servers/cadehockley-dot/b2b-security-regulatory-intel-mcp)
 
 Zero-dependency Python Model Context Protocol (MCP) server bridging AI agents (Claude Desktop, Cursor, Windsurf, Cline, n8n) directly to **5 live public Apify Store Actors** by [`the_magic_dragon`](https://apify.com/the_magic_dragon).
 
@@ -72,4 +72,4 @@ docker run -i --rm -e APIFY_TOKEN="YOUR_APIFY_API_TOKEN" b2b-security-regulatory
 
 ## License
 
-MIT — see [LICENSE](./LICENSE). Listed on [Glama MCP Servers](https://glama.ai/mcp/servers).
+MIT — see [LICENSE](./LICENSE). Listed on [Glama MCP Servers](https://glama.ai/mcp/servers/cadehockley-dot/b2b-security-regulatory-intel-mcp).
