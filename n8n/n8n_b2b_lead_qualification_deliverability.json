@@ -1,0 +1,262 @@
+{
+  "name": "B2B Lead Qualification: Tech Stack + Email Deliverability + AU RDAP",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "b2b-lead-qualify",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "node-webhook-trigger",
+      "name": "Inbound Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "b2b-lead-qualify"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/the_magic_dragon~b2b-tech-stack-cms-detector-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "<APIFY_API_TOKEN>"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"urls\": [{{ JSON.stringify($json.body?.domain || $json.domain) }}],\n  \"timeoutSeconds\": 12,\n  \"maxHtmlBytes\": 524288,\n  \"extractPublicContacts\": true,\n  \"conciseMcpMode\": true\n}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "node-apify-tech-stack",
+      "name": "Apify: Tech Stack & CMS Detector",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/the_magic_dragon~b2b-email-deliverability-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "<APIFY_API_TOKEN>"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"domains\": [{{ JSON.stringify($('Inbound Lead Webhook').item.json.body?.domain || $('Inbound Lead Webhook').item.json.domain) }}],\n  \"followSpfIncludes\": true,\n  \"conciseMcpMode\": true,\n  \"concurrency\": 5\n}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "node-apify-deliverability",
+      "name": "Apify: Email Deliverability Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/the_magic_dragon~au-domain-entity-rdap-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "<APIFY_API_TOKEN>"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"domains\": [{{ JSON.stringify($('Inbound Lead Webhook').item.json.body?.domain || $('Inbound Lead Webhook').item.json.domain) }}],\n  \"includeDnsFingerprint\": true,\n  \"conciseMcpMode\": true,\n  \"concurrency\": 3\n}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "node-apify-rdap",
+      "name": "Apify: AU Domain Entity RDAP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-deliverability-score",
+              "leftValue": "={{ $('Apify: Email Deliverability Audit').item.json.overallScore ?? 0 }}",
+              "rightValue": 60,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "cond-tech-fetch-ok",
+              "leftValue": "={{ $('Apify: Tech Stack & CMS Detector').item.json.ok ?? false }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-if-qualified",
+      "name": "Filter Qualified B2B Leads",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REPLACE_WITH_YOUR_SLACK_WEBHOOK",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"Qualified B2B Lead\",\n  \"lead\": {\n    \"domain\": $('Inbound Lead Webhook').item.json.body?.domain || $('Inbound Lead Webhook').item.json.domain,\n    \"registrantName\": $('Apify: AU Domain Entity RDAP').item.json.registrantName || null,\n    \"acn\": $('Apify: AU Domain Entity RDAP').item.json.acn || null,\n    \"deliverabilityScore\": $('Apify: Email Deliverability Audit').item.json.overallScore,\n    \"cmsAndFramework\": $('Apify: Tech Stack & CMS Detector').item.json.cmsAndFramework,\n    \"crmAndMarketing\": $('Apify: Tech Stack & CMS Detector').item.json.crmAndMarketing,\n    \"hiringSignals\": $('Apify: Tech Stack & CMS Detector').item.json.hiringAndGrowthSignals\n  }\n}",
+        "options": {}
+      },
+      "id": "node-route-qualified",
+      "name": "Route Qualified Lead to CRM / Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1420,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-status",
+              "name": "qualificationStatus",
+              "value": "NEEDS_REVIEW_OR_LOW_DELIVERABILITY",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-route-review",
+      "name": "Tag Unqualified / Low Deliverability",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Inbound Lead Webhook": {
+      "main": [
+        [
+          {
+            "node": "Apify: Tech Stack & CMS Detector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Tech Stack & CMS Detector": {
+      "main": [
+        [
+          {
+            "node": "Apify: Email Deliverability Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Email Deliverability Audit": {
+      "main": [
+        [
+          {
+            "node": "Apify: AU Domain Entity RDAP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: AU Domain Entity RDAP": {
+      "main": [
+        [
+          {
+            "node": "Filter Qualified B2B Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Qualified B2B Leads": {
+      "main": [
+        [
+          {
+            "node": "Route Qualified Lead to CRM / Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tag Unqualified / Low Deliverability",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-mcp-portfolio-template-1"
+  }
+}

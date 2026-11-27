@@ -71,6 +71,15 @@ docker run -i --rm -e APIFY_TOKEN="YOUR_APIFY_API_TOKEN" b2b-security-regulatory
 
 ---
 
+## Importable n8n Workflows
+
+Ready-to-import n8n workflow JSON files calling your live Apify Store Actors are included in `./n8n/` (replace `<APIFY_API_TOKEN>` with your Apify token credential in n8n after importing):
+
+1. **[B2B Lead Qualification & Deliverability Gate](./n8n/n8n_b2b_lead_qualification_deliverability.json)** — `Webhook` -> `b2b-tech-stack-cms-detector-mcp` -> `b2b-email-deliverability-mcp` -> `au-domain-entity-rdap-mcp` -> qualified lead router.
+2. **[SEC 8-K & ASX Material Alerts](./n8n/n8n_sec_asx_material_alerts.json)** — `Schedule Trigger (4h)` -> parallel `sec-edgar-filings-mcp` + `au-asx-gov-filings-mcp` -> `IF` material event filter -> Slack/Webhook alert.
+
+---
+
 ## License
 
 MIT — see [LICENSE](./LICENSE). Listed on [Glama MCP Servers](https://glama.ai/mcp/servers/cadehockley-dot/b2b-security-regulatory-intel-mcp).

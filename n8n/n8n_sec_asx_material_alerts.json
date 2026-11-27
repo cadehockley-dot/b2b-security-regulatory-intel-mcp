@@ -1,0 +1,224 @@
+{
+  "name": "SEC EDGAR 8-K & ASX Price-Sensitive Material Alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 4
+            }
+          ]
+        }
+      },
+      "id": "node-schedule-trigger",
+      "name": "Every 4 Hours Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/the_magic_dragon~sec-edgar-filings-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "<APIFY_API_TOKEN>"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"tickersOrCiks\": [\"AAPL\", \"MSFT\", \"NVDA\"],\n  \"forms\": [\"8-K\"],\n  \"maxItems\": 15,\n  \"userAgent\": \"WatchlistAlerts/1.0 (compliance@yourdomain.com)\"\n}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "node-apify-sec-edgar",
+      "name": "Apify: SEC EDGAR 8-K Filings",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/the_magic_dragon~au-asx-gov-filings-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "<APIFY_API_TOKEN>"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"asx_announcements\",\n  \"tickers\": [\"BHP\", \"CBA\", \"CSL\"],\n  \"marketSensitiveOnly\": true,\n  \"maxItems\": 15,\n  \"conciseMcpMode\": true\n}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "node-apify-asx-filings",
+      "name": "Apify: AU ASX Market-Sensitive Filings",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "node-merge-filings",
+      "name": "Merge SEC & ASX Streams",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "cond-sec-8k-material-item",
+              "leftValue": "={{ String($json.items || '') }}",
+              "rightValue": "2.02|5.02",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "cond-asx-price-sensitive",
+              "leftValue": "={{ Boolean($json.isPriceSensitive) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "node-filter-material",
+      "name": "Filter Material Events (8-K 2.02/5.02 & ASX Sensitive)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        980,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REPLACE_WITH_YOUR_SLACK_WEBHOOK",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"Material Regulatory Filing Alert\",\n  \"ticker\": $json.ticker || $json.companyName,\n  \"formOrType\": $json.form || $json.announcementType,\n  \"headlineOrItems\": $json.headline || $json.items,\n  \"date\": $json.filingDate || $json.date,\n  \"url\": $json.documentUrl || $json.archiveIndexUrl || null\n}",
+        "options": {}
+      },
+      "id": "node-slack-notify",
+      "name": "Send Slack / Webhook Material Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1240,
+        240
+      ]
+    }
+  ],
+  "connections": {
+    "Every 4 Hours Schedule": {
+      "main": [
+        [
+          {
+            "node": "Apify: SEC EDGAR 8-K Filings",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Apify: AU ASX Market-Sensitive Filings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: SEC EDGAR 8-K Filings": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC & ASX Streams",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: AU ASX Market-Sensitive Filings": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC & ASX Streams",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge SEC & ASX Streams": {
+      "main": [
+        [
+          {
+            "node": "Filter Material Events (8-K 2.02/5.02 & ASX Sensitive)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Material Events (8-K 2.02/5.02 & ASX Sensitive)": {
+      "main": [
+        [
+          {
+            "node": "Send Slack / Webhook Material Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-mcp-portfolio-template-2"
+  }
+}
