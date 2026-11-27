@@ -2,11 +2,11 @@
 
 [![b2b-security-regulatory-intel-mcp MCP server](https://glama.ai/mcp/servers/cadehockley-dot/b2b-security-regulatory-intel-mcp/badges/score.svg)](https://glama.ai/mcp/servers/cadehockley-dot/b2b-security-regulatory-intel-mcp)
 
-Zero-dependency Python Model Context Protocol (MCP) server bridging AI agents (Claude Desktop, Cursor, Windsurf, Cline, n8n) directly to **5 live public Apify Store Actors** by [`the_magic_dragon`](https://apify.com/the_magic_dragon).
+Zero-dependency Python Model Context Protocol (MCP) server bridging AI agents (Claude Desktop, Cursor, Windsurf, Cline, n8n) directly to **6 live public Apify Store Actors** by [`the_magic_dragon`](https://apify.com/the_magic_dragon).
 
 > **Hosted MCP Option (No Local Docker/Python Needed):**
 > Connect directly via Apify's hosted MCP gateway:
-> `https://mcp.apify.com/?actors=the_magic_dragon/b2b-email-deliverability-mcp,the_magic_dragon/web-security-tls-headers-mcp,the_magic_dragon/sec-edgar-filings-mcp,the_magic_dragon/au-domain-entity-rdap-mcp,the_magic_dragon/au-asx-gov-filings-mcp`
+> `https://mcp.apify.com/?actors=the_magic_dragon/b2b-email-deliverability-mcp,the_magic_dragon/web-security-tls-headers-mcp,the_magic_dragon/sec-edgar-filings-mcp,the_magic_dragon/au-domain-entity-rdap-mcp,the_magic_dragon/au-asx-gov-filings-mcp,the_magic_dragon/b2b-tech-stack-cms-detector-mcp`
 
 ---
 
@@ -19,6 +19,7 @@ Zero-dependency Python Model Context Protocol (MCP) server bridging AI agents (C
 | `fetch_sec_edgar_filings` | [SEC EDGAR Corporate Filings & 8-K Items](https://apify.com/the_magic_dragon/sec-edgar-filings-mcp) | `US$0.005` / filing item | Ticker/CIK resolution and rate-limited US 10-K, 10-Q, and 8-K filings with mapped Item descriptions and Archive document URLs. |
 | `enrich_au_domain_rdap` | [AU Domain Entity & RDAP Intelligence](https://apify.com/the_magic_dragon/au-domain-entity-rdap-mcp) | `US$0.006` / valid domain | Official IANA/auDA RDAP lookups + MX/NS/SPF DNS fingerprints for `.au` and global domains. |
 | `fetch_au_asx_gov_filings` | [AU ASX Filings & Gov Tenders/Datasets](https://apify.com/the_magic_dragon/au-asx-gov-filings-mcp) | `US$0.005` / item | ASX company announcements (`asx_announcements`) and Australian WA/QLD/Federal CKAN procurement datasets (`gov_tenders_datasets`). |
+| `fingerprint_b2b_tech_stack` | [B2B Tech Stack, CMS & Growth Signals Detector](https://apify.com/the_magic_dragon/b2b-tech-stack-cms-detector-mcp) | `US$0.005` / valid site | Single-GET fingerprinting across CMS/frameworks, CRM/marketing tags, payments, CDN/hosting, ATS hiring signals, and public contacts. |
 
 *Malformed or invalid inputs emit structured diagnostic errors and are not billed an event charge.*
 
@@ -36,7 +37,7 @@ Zero-dependency Python Model Context Protocol (MCP) server bridging AI agents (C
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.apify.com/?actors=the_magic_dragon/b2b-email-deliverability-mcp,the_magic_dragon/web-security-tls-headers-mcp,the_magic_dragon/sec-edgar-filings-mcp,the_magic_dragon/au-domain-entity-rdap-mcp,the_magic_dragon/au-asx-gov-filings-mcp",
+        "https://mcp.apify.com/?actors=the_magic_dragon/b2b-email-deliverability-mcp,the_magic_dragon/web-security-tls-headers-mcp,the_magic_dragon/sec-edgar-filings-mcp,the_magic_dragon/au-domain-entity-rdap-mcp,the_magic_dragon/au-asx-gov-filings-mcp,the_magic_dragon/b2b-tech-stack-cms-detector-mcp",
         "--header",
         "Authorization: Bearer ${APIFY_TOKEN}"
       ]

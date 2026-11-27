@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency MCP stdio server bridging to 5 live public Apify Store Actors.
+"""Zero-dependency MCP stdio server bridging to 6 live public Apify Store Actors.
 
 Tools exposed (backed by pay-per-event Actors under Apify creator `the_magic_dragon`):
   1. audit_email_deliverability -> the_magic_dragon~b2b-email-deliverability-mcp
@@ -7,6 +7,7 @@ Tools exposed (backed by pay-per-event Actors under Apify creator `the_magic_dra
   3. fetch_sec_edgar_filings    -> the_magic_dragon~sec-edgar-filings-mcp
   4. enrich_au_domain_rdap      -> the_magic_dragon~au-domain-entity-rdap-mcp
   5. fetch_au_asx_gov_filings   -> the_magic_dragon~au-asx-gov-filings-mcp
+  6. fingerprint_b2b_tech_stack -> the_magic_dragon~b2b-tech-stack-cms-detector-mcp
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ from typing import Any
 
 
 SERVER_NAME = "b2b-security-regulatory-intel-mcp"
-SERVER_VERSION = "1.0.0"
+SERVER_VERSION = "1.1.0"
 SUPPORTED_PROTOCOL_VERSIONS = ("2025-03-26", "2024-11-05")
 APIFY_USERNAME = "the_magic_dragon"
 APIFY_SYNC_ENDPOINT_TMPL = (
@@ -231,6 +232,51 @@ TOOLS: list[dict[str, Any]] = [
             "required": ["mode"],
         },
     },
+    {
+        "name": "fingerprint_b2b_tech_stack",
+        "description": (
+            "Fingerprint B2B websites and bare domains across 6 deterministic categories: "
+            "CMS & frameworks (Shopify, WordPress, Next.js, Webflow), CRM & marketing tags, "
+            "payments, CDN/hosting headers, ATS/hiring growth signals, and publicly observed "
+            "contacts via Apify Actor b2b-tech-stack-cms-detector-mcp ($0.005/site)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "urls": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "minItems": 1,
+                    "description": "URLs or bare domains to fingerprint (up to 250).",
+                },
+                "timeoutSeconds": {
+                    "type": "integer",
+                    "default": 12,
+                    "minimum": 3,
+                    "maximum": 30,
+                    "description": "HTTP connection/read timeout in seconds (3-30).",
+                },
+                "maxHtmlBytes": {
+                    "type": "integer",
+                    "default": 524288,
+                    "minimum": 4096,
+                    "maximum": 524288,
+                    "description": "Max HTML bytes to read and decompress (4096-524288).",
+                },
+                "extractPublicContacts": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "Extract deduplicated mailto:/visible business emails and social links.",
+                },
+                "conciseMcpMode": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "Keep per-site evidence payloads compact for LLM context limits.",
+                },
+            },
+            "required": ["urls"],
+        },
+    },
 ]
 
 TOOL_TO_ACTOR_SLUG: dict[str, str] = {
@@ -239,6 +285,7 @@ TOOL_TO_ACTOR_SLUG: dict[str, str] = {
     "fetch_sec_edgar_filings": "sec-edgar-filings-mcp",
     "enrich_au_domain_rdap": "au-domain-entity-rdap-mcp",
     "fetch_au_asx_gov_filings": "au-asx-gov-filings-mcp",
+    "fingerprint_b2b_tech_stack": "b2b-tech-stack-cms-detector-mcp",
 }
 
 
