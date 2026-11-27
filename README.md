@@ -2,11 +2,11 @@
 
 [![b2b-security-regulatory-intel-mcp MCP server](https://glama.ai/mcp/servers/cadehockley-dot/b2b-security-regulatory-intel-mcp/badges/score.svg)](https://glama.ai/mcp/servers/cadehockley-dot/b2b-security-regulatory-intel-mcp)
 
-Zero-dependency Python Model Context Protocol (MCP) server bridging AI agents (Claude Desktop, Cursor, Windsurf, Cline, n8n) directly to **6 live public Apify Store Actors** by [`the_magic_dragon`](https://apify.com/the_magic_dragon).
+Zero-dependency Python Model Context Protocol (MCP) server bridging AI agents (Claude Desktop, Cursor, Windsurf, Cline, n8n) directly to **9 live public Apify Store Actors** by [`the_magic_dragon`](https://apify.com/the_magic_dragon).
 
 > **Hosted MCP Option (No Local Docker/Python Needed):**
 > Connect directly via Apify's hosted MCP gateway:
-> `https://mcp.apify.com/?actors=the_magic_dragon/b2b-email-deliverability-mcp,the_magic_dragon/web-security-tls-headers-mcp,the_magic_dragon/sec-edgar-filings-mcp,the_magic_dragon/au-domain-entity-rdap-mcp,the_magic_dragon/au-asx-gov-filings-mcp,the_magic_dragon/b2b-tech-stack-cms-detector-mcp`
+> `https://mcp.apify.com/?actors=the_magic_dragon/b2b-email-deliverability-mcp,the_magic_dragon/web-security-tls-headers-mcp,the_magic_dragon/sec-edgar-filings-mcp,the_magic_dragon/au-domain-entity-rdap-mcp,the_magic_dragon/au-asx-gov-filings-mcp,the_magic_dragon/b2b-tech-stack-cms-detector-mcp,the_magic_dragon/github-oss-lead-intel-mcp,the_magic_dragon/saas-robots-sitemap-llms-audit-mcp,the_magic_dragon/pypi-npm-package-health-mcp`
 
 ---
 
@@ -20,6 +20,9 @@ Zero-dependency Python Model Context Protocol (MCP) server bridging AI agents (C
 | `enrich_au_domain_rdap` | [AU Domain Entity & RDAP Intelligence](https://apify.com/the_magic_dragon/au-domain-entity-rdap-mcp) | `US$0.006` / valid domain | Official IANA/auDA RDAP lookups + MX/NS/SPF DNS fingerprints for `.au` and global domains. |
 | `fetch_au_asx_gov_filings` | [AU ASX Filings & Gov Tenders/Datasets](https://apify.com/the_magic_dragon/au-asx-gov-filings-mcp) | `US$0.005` / item | ASX company announcements (`asx_announcements`) and Australian WA/QLD/Federal CKAN procurement datasets (`gov_tenders_datasets`). |
 | `fingerprint_b2b_tech_stack` | [B2B Tech Stack, CMS & Growth Signals Detector](https://apify.com/the_magic_dragon/b2b-tech-stack-cms-detector-mcp) | `US$0.005` / valid site | Single-GET fingerprinting across CMS/frameworks, CRM/marketing tags, payments, CDN/hosting, ATS hiring signals, and public contacts. |
+| `enrich_github_oss_repo` | [GitHub OSS Lead Intelligence & Repo Health](https://apify.com/the_magic_dragon/github-oss-lead-intel-mcp) | `US$0.005` / valid repo | GitHub repository health score (`0–100`), commercial GTM signals, owner/org metadata, latest release, and language breakdown. |
+| `audit_saas_ai_crawlability` | [SaaS robots.txt, Sitemap & llms.txt AI Crawl Audit](https://apify.com/the_magic_dragon/saas-robots-sitemap-llms-audit-mcp) | `US$0.004` / valid site | AI bot policy matrix (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`), XML/gzip sitemaps, and `/llms.txt` readiness score (`0–100`). |
+| `analyze_pypi_npm_package` | [PyPI & npm Package Health & Supply-Chain Risk](https://apify.com/the_magic_dragon/pypi-npm-package-health-mcp) | `US$0.004` / valid pkg | Real-time PyPI/npm freshness, deprecation/yanked checks, maintainer bus-factor, license hygiene, downloads, and health score (`0–100`). |
 
 *Malformed or invalid inputs emit structured diagnostic errors and are not billed an event charge.*
 
@@ -37,7 +40,7 @@ Zero-dependency Python Model Context Protocol (MCP) server bridging AI agents (C
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.apify.com/?actors=the_magic_dragon/b2b-email-deliverability-mcp,the_magic_dragon/web-security-tls-headers-mcp,the_magic_dragon/sec-edgar-filings-mcp,the_magic_dragon/au-domain-entity-rdap-mcp,the_magic_dragon/au-asx-gov-filings-mcp,the_magic_dragon/b2b-tech-stack-cms-detector-mcp",
+        "https://mcp.apify.com/?actors=the_magic_dragon/b2b-email-deliverability-mcp,the_magic_dragon/web-security-tls-headers-mcp,the_magic_dragon/sec-edgar-filings-mcp,the_magic_dragon/au-domain-entity-rdap-mcp,the_magic_dragon/au-asx-gov-filings-mcp,the_magic_dragon/b2b-tech-stack-cms-detector-mcp,the_magic_dragon/github-oss-lead-intel-mcp,the_magic_dragon/saas-robots-sitemap-llms-audit-mcp,the_magic_dragon/pypi-npm-package-health-mcp",
         "--header",
         "Authorization: Bearer ${APIFY_TOKEN}"
       ]

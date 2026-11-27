@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Zero-dependency MCP stdio server bridging to 6 live public Apify Store Actors.
+"""Zero-dependency MCP stdio server bridging to 9 live public Apify Store Actors.
 
 Tools exposed (backed by pay-per-event Actors under Apify creator `the_magic_dragon`):
-  1. audit_email_deliverability -> the_magic_dragon~b2b-email-deliverability-mcp
-  2. audit_web_security_tls     -> the_magic_dragon~web-security-tls-headers-mcp
-  3. fetch_sec_edgar_filings    -> the_magic_dragon~sec-edgar-filings-mcp
-  4. enrich_au_domain_rdap      -> the_magic_dragon~au-domain-entity-rdap-mcp
-  5. fetch_au_asx_gov_filings   -> the_magic_dragon~au-asx-gov-filings-mcp
-  6. fingerprint_b2b_tech_stack -> the_magic_dragon~b2b-tech-stack-cms-detector-mcp
+  1. audit_email_deliverability  -> the_magic_dragon~b2b-email-deliverability-mcp
+  2. audit_web_security_tls      -> the_magic_dragon~web-security-tls-headers-mcp
+  3. fetch_sec_edgar_filings     -> the_magic_dragon~sec-edgar-filings-mcp
+  4. enrich_au_domain_rdap       -> the_magic_dragon~au-domain-entity-rdap-mcp
+  5. fetch_au_asx_gov_filings    -> the_magic_dragon~au-asx-gov-filings-mcp
+  6. fingerprint_b2b_tech_stack  -> the_magic_dragon~b2b-tech-stack-cms-detector-mcp
+  7. enrich_github_oss_repo      -> the_magic_dragon~github-oss-lead-intel-mcp
+  8. audit_saas_ai_crawlability  -> the_magic_dragon~saas-robots-sitemap-llms-audit-mcp
+  9. analyze_pypi_npm_package    -> the_magic_dragon~pypi-npm-package-health-mcp
 """
 
 from __future__ import annotations
@@ -21,7 +24,7 @@ from typing import Any
 
 
 SERVER_NAME = "b2b-security-regulatory-intel-mcp"
-SERVER_VERSION = "1.1.0"
+SERVER_VERSION = "1.2.0"
 SUPPORTED_PROTOCOL_VERSIONS = ("2025-03-26", "2024-11-05")
 APIFY_USERNAME = "the_magic_dragon"
 APIFY_SYNC_ENDPOINT_TMPL = (
@@ -277,6 +280,123 @@ TOOLS: list[dict[str, Any]] = [
             "required": ["urls"],
         },
     },
+    {
+        "name": "enrich_github_oss_repo",
+        "description": (
+            "Enrich GitHub owner/repo targets with repository metadata, deterministic "
+            "activityHealthScore (0-100), commercialSignals (homepage, license, stars, "
+            "daysSinceLastPush), owner/org profile, latest release, and language breakdown "
+            "via Apify Actor github-oss-lead-intel-mcp ($0.005/repo)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "repos": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "minItems": 1,
+                    "description": "GitHub repositories ('owner/repo' or GitHub URL).",
+                },
+                "includeOwnerProfile": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "Include owner/organization profile details.",
+                },
+                "includeLatestRelease": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "Include latest release tag and publication timestamp.",
+                },
+                "conciseMcpMode": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "Keep payloads compact for LLM / MCP context windows.",
+                },
+            },
+            "required": ["repos"],
+        },
+    },
+    {
+        "name": "audit_saas_ai_crawlability",
+        "description": (
+            "Audit SaaS domains for AI bot robots.txt policies (GPTBot, OAI-SearchBot, "
+            "ClaudeBot, PerplexityBot, Google-Extended, CCBot, Applebot-Extended, "
+            "Bytespider), XML/gzip sitemaps, and /llms.txt + /llms-full.txt AI readiness "
+            "(0-100) via Apify Actor saas-robots-sitemap-llms-audit-mcp ($0.004/site)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "domains": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "minItems": 1,
+                    "description": "Domains or URLs to audit for AI crawlability and llms.txt.",
+                },
+                "timeoutSeconds": {
+                    "type": "integer",
+                    "default": 12,
+                    "minimum": 3,
+                    "maximum": 30,
+                    "description": "HTTP timeout in seconds (3-30).",
+                },
+                "checkLlmsTxt": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "Inspect /llms.txt and /llms-full.txt endpoints.",
+                },
+                "checkSitemap": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "Inspect XML/gzip sitemaps declared in robots.txt or /sitemap.xml.",
+                },
+                "conciseMcpMode": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "Keep payloads compact for LLM / MCP context windows.",
+                },
+            },
+            "required": ["domains"],
+        },
+    },
+    {
+        "name": "analyze_pypi_npm_package",
+        "description": (
+            "Audit PyPI and npm packages (including scoped @org/pkg) in real time for "
+            "release freshness, deprecated or yanked versions, maintainer bus-factor, "
+            "license hygiene, monthly download velocity, and 0-100 health score via "
+            "Apify Actor pypi-npm-package-health-mcp ($0.004/package)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "packages": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "minItems": 1,
+                    "description": "Targets like 'pypi:requests', 'npm:axios', 'npm:@types/node'.",
+                },
+                "timeoutSeconds": {
+                    "type": "integer",
+                    "default": 12,
+                    "minimum": 3,
+                    "maximum": 30,
+                    "description": "HTTP timeout in seconds (3-30).",
+                },
+                "includeDownloadStats": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "Fetch monthly download velocity from pypistats/npmjs.",
+                },
+                "conciseMcpMode": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "Keep payloads compact for LLM / MCP context windows.",
+                },
+            },
+            "required": ["packages"],
+        },
+    },
 ]
 
 TOOL_TO_ACTOR_SLUG: dict[str, str] = {
@@ -286,6 +406,9 @@ TOOL_TO_ACTOR_SLUG: dict[str, str] = {
     "enrich_au_domain_rdap": "au-domain-entity-rdap-mcp",
     "fetch_au_asx_gov_filings": "au-asx-gov-filings-mcp",
     "fingerprint_b2b_tech_stack": "b2b-tech-stack-cms-detector-mcp",
+    "enrich_github_oss_repo": "github-oss-lead-intel-mcp",
+    "audit_saas_ai_crawlability": "saas-robots-sitemap-llms-audit-mcp",
+    "analyze_pypi_npm_package": "pypi-npm-package-health-mcp",
 }
 
 
