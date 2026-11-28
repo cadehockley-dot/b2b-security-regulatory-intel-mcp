@@ -1,0 +1,271 @@
+{
+  "name": "DevTools OSS Lead Intel + AI Crawlability + PyPI/npm Supply-Chain Risk",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "devtools-oss-audit",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "node-devtools-webhook",
+      "name": "DevTools Target Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "webhookId": "devtools-oss-audit"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/the_magic_dragon~github-oss-lead-intel-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "<APIFY_API_TOKEN>"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"repos\": [{{ JSON.stringify($json.body?.repo || $json.repo || \"apify/crawlee-python\") }}],\n  \"includeOwnerProfile\": true,\n  \"includeLatestRelease\": true,\n  \"conciseMcpMode\": true\n}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "node-apify-github-oss",
+      "name": "Apify: GitHub OSS Lead Intel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/the_magic_dragon~saas-robots-sitemap-llms-audit-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "<APIFY_API_TOKEN>"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"domains\": [{{ JSON.stringify($('DevTools Target Webhook').item.json.body?.domain || $('DevTools Target Webhook').item.json.domain || \"docs.anthropic.com\") }}],\n  \"timeoutSeconds\": 12,\n  \"checkLlmsTxt\": true,\n  \"checkSitemap\": true,\n  \"conciseMcpMode\": true\n}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "node-apify-llms-audit",
+      "name": "Apify: SaaS robots.txt & llms.txt Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/the_magic_dragon~pypi-npm-package-health-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "<APIFY_API_TOKEN>"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"packages\": [{{ JSON.stringify($('DevTools Target Webhook').item.json.body?.package || $('DevTools Target Webhook').item.json.package || \"pypi:requests\") }}],\n  \"timeoutSeconds\": 12,\n  \"includeDownloadStats\": true,\n  \"conciseMcpMode\": true\n}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "id": "node-apify-pkg-health",
+      "name": "Apify: PyPI & npm Package Health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-oss-active",
+              "leftValue": "={{ $('Apify: GitHub OSS Lead Intel').item.json.activityHealthScore ?? 0 }}",
+              "rightValue": 65,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "cond-llms-gap",
+              "leftValue": "={{ $('Apify: SaaS robots.txt & llms.txt Audit').item.json.aiReadinessScore ?? 100 }}",
+              "rightValue": 60,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            },
+            {
+              "id": "cond-pkg-deprecated",
+              "leftValue": "={{ $('Apify: PyPI & npm Package Health').item.json.riskFlags?.deprecated ?? false }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "node-if-devtools-signal",
+      "name": "Filter High-Intent GTM or Risk Signals",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "<SLACK_WEBHOOK_URL>",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"DevTools / OSS / Supply-Chain Signal Detected\",\n  \"summary\": {\n    \"repo\": $('Apify: GitHub OSS Lead Intel').item.json.repo,\n    \"activityHealthScore\": $('Apify: GitHub OSS Lead Intel').item.json.activityHealthScore,\n    \"domain\": $('Apify: SaaS robots.txt & llms.txt Audit').item.json.domain,\n    \"aiReadinessScore\": $('Apify: SaaS robots.txt & llms.txt Audit').item.json.aiReadinessScore,\n    \"package\": $('Apify: PyPI & npm Package Health').item.json.name,\n    \"maintenanceHealthScore\": $('Apify: PyPI & npm Package Health').item.json.maintenanceHealthScore,\n    \"deprecated\": $('Apify: PyPI & npm Package Health').item.json.riskFlags?.deprecated ?? false\n  }\n}",
+        "options": {}
+      },
+      "id": "node-slack-devtools-alert",
+      "name": "Send DevTools Alert to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1420,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-devtools-ok",
+              "name": "auditStatus",
+              "value": "BASELINE_LOGGED_NO_ALERT",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-log-baseline",
+      "name": "Log Baseline No-Alert Audit",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1420,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "DevTools Target Webhook": {
+      "main": [
+        [
+          {
+            "node": "Apify: GitHub OSS Lead Intel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: GitHub OSS Lead Intel": {
+      "main": [
+        [
+          {
+            "node": "Apify: SaaS robots.txt & llms.txt Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: SaaS robots.txt & llms.txt Audit": {
+      "main": [
+        [
+          {
+            "node": "Apify: PyPI & npm Package Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: PyPI & npm Package Health": {
+      "main": [
+        [
+          {
+            "node": "Filter High-Intent GTM or Risk Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter High-Intent GTM or Risk Signals": {
+      "main": [
+        [
+          {
+            "node": "Send DevTools Alert to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Baseline No-Alert Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "apify-mcp-portfolio-template-3"
+  }
+}

@@ -24,7 +24,7 @@ Zero-dependency Python Model Context Protocol (MCP) server bridging AI agents (C
 | `audit_saas_ai_crawlability` | [SaaS robots.txt, Sitemap & llms.txt AI Crawl Audit](https://apify.com/the_magic_dragon/saas-robots-sitemap-llms-audit-mcp) | `US$0.004` / valid site | AI bot policy matrix (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`), XML/gzip sitemaps, and `/llms.txt` readiness score (`0–100`). |
 | `analyze_pypi_npm_package` | [PyPI & npm Package Health & Supply-Chain Risk](https://apify.com/the_magic_dragon/pypi-npm-package-health-mcp) | `US$0.004` / valid pkg | Real-time PyPI/npm freshness, deprecation/yanked checks, maintainer bus-factor, license hygiene, downloads, and health score (`0–100`). |
 
-*Malformed or invalid inputs emit structured diagnostic errors and are not billed an event charge.*
+*Malformed or invalid inputs emit structured diagnostic errors and are not billed an event charge. All 9 Actors include automatic **Apify Store discounts** for Starter (`BRONZE`, 15–16% off), Scale (`SILVER`, 30% off), and Business/Enterprise (`GOLD+`, 45–46% off) tiers, plus pre-configured **public Apify Tasks** on [`apify.com/the_magic_dragon`](https://apify.com/the_magic_dragon).*
 
 ---
 
@@ -76,10 +76,11 @@ docker run -i --rm -e APIFY_TOKEN="YOUR_APIFY_API_TOKEN" b2b-security-regulatory
 
 ## Importable n8n Workflows
 
-Ready-to-import n8n workflow JSON files calling your live Apify Store Actors are included in `./n8n/` (replace `<APIFY_API_TOKEN>` with your Apify token credential in n8n after importing):
+Three ready-to-import n8n workflow JSON files calling your live Apify Store Actors are included in `./n8n/` (replace `<APIFY_API_TOKEN>` and `<SLACK_WEBHOOK_URL>` with your credentials in n8n after importing):
 
 1. **[B2B Lead Qualification & Deliverability Gate](./n8n/n8n_b2b_lead_qualification_deliverability.json)** — `Webhook` -> `b2b-tech-stack-cms-detector-mcp` -> `b2b-email-deliverability-mcp` -> `au-domain-entity-rdap-mcp` -> qualified lead router.
 2. **[SEC 8-K & ASX Material Alerts](./n8n/n8n_sec_asx_material_alerts.json)** — `Schedule Trigger (4h)` -> parallel `sec-edgar-filings-mcp` + `au-asx-gov-filings-mcp` -> `IF` material event filter -> Slack/Webhook alert.
+3. **[DevTools OSS, `llms.txt` & PyPI/npm Risk Audit](./n8n/n8n_devtools_oss_ai_supply_chain_audit.json)** — `Webhook` -> `github-oss-lead-intel-mcp` -> `saas-robots-sitemap-llms-audit-mcp` -> `pypi-npm-package-health-mcp` -> high-intent GTM / deprecation Slack alert.
 
 ---
 
