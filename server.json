@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cadehockley-dot/b2b-security-regulatory-intel-mcp",
+  "title": "B2B, Security & Regulatory Intel (9 Apify MCP Tools)",
+  "description": "9 browser-free Apify MCP tools: SPF/TLS, tech stack, SEC/ASX filings, RDAP, llms.txt & npm/PyPI.",
+  "websiteUrl": "https://cadehockley-dot.github.io/b2b-security-regulatory-intel-mcp/",
+  "repository": {
+    "url": "https://github.com/cadehockley-dot/b2b-security-regulatory-intel-mcp",
+    "source": "github"
+  },
+  "version": "1.2.1",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/cadehockley-dot/b2b-security-regulatory-intel-mcp:1.2.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Apify API token used to invoke the 9 live Pay-per-Event Actors on Apify Cloud.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

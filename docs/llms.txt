@@ -1,0 +1,27 @@
+# B2B, Security & Regulatory Intelligence (9 Live Apify MCP Tools)
+
+> Zero-dependency Python Model Context Protocol (MCP) server and 9 browser-free Apify Pay-per-Event Actors (`256 MB` RAM, `3.08s–4.34s` cloud runtime, `$0.00` charge on invalid/not-found inputs, automatic Store discounts for Bronze/Silver/Gold/Enterprise Apify plans).
+
+- Documentation Hub: https://cadehockley-dot.github.io/b2b-security-regulatory-intel-mcp/
+- GitHub Repository (MIT): https://github.com/cadehockley-dot/b2b-security-regulatory-intel-mcp
+- Apify Creator Storefront: https://apify.com/the_magic_dragon
+- Glama Listing: https://glama.ai/mcp/servers/cadehockley-dot/b2b-security-regulatory-intel-mcp
+- Full Tool Specification: https://cadehockley-dot.github.io/b2b-security-regulatory-intel-mcp/llms-full.txt
+
+## Live Apify Store Actors & MCP Tools
+
+- [B2B Email Deliverability & DNS Security Audit (`$0.004`/domain)](https://apify.com/the_magic_dragon/b2b-email-deliverability-mcp): True recursive RFC 7208 SPF lookups (10-lookup ceiling + cycle detection), MX providers, DKIM selectors, DMARC, MTA-STS, TLS-RPT, and BIMI (`0-100` score). Tool: `audit_email_deliverability`.
+- [Web Security, TLS Certificate & HTTP Headers Audit (`$0.004`/host)](https://apify.com/the_magic_dragon/web-security-tls-headers-mcp): SNI TLS cipher/expiry, HSTS/CSP/XFO/XCTO/Referrer-Policy/Permissions-Policy, `/.well-known/security.txt`, DNS CAA (`A+`-`F` grade). Tool: `audit_web_security_tls`.
+- [B2B Tech Stack, CMS & Growth Signals Detector (`$0.005`/site)](https://apify.com/the_magic_dragon/b2b-tech-stack-cms-detector-mcp): Single-GET CMS/frameworks, CRM/marketing pixels, payments, CDN/hosting, ATS hiring links, and public contacts. Tool: `fingerprint_b2b_tech_stack`.
+- [SaaS robots.txt, Sitemap & llms.txt AI Crawl Audit (`$0.004`/site)](https://apify.com/the_magic_dragon/saas-robots-sitemap-llms-audit-mcp): Bot policies (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`), `.xml.gz` sitemaps, and `/llms.txt` readiness (filters SPA HTML 200 fallbacks). Tool: `audit_saas_ai_crawlability`.
+- [GitHub OSS Lead Intelligence & Repo Health (`$0.005`/repo)](https://apify.com/the_magic_dragon/github-oss-lead-intel-mcp): `0-100` maintenance score, commercial GTM signals, org metadata, latest release tag, language share. Tool: `enrich_github_oss_repo`.
+- [PyPI & npm Package Health & Supply-Chain Risk (`$0.004`/pkg)](https://apify.com/the_magic_dragon/pypi-npm-package-health-mcp): Release freshness, `deprecated`/`yankedLatest` risk flags, single-maintainer bus factor, monthly downloads. Tool: `analyze_pypi_npm_package`.
+- [SEC EDGAR Corporate Filings & 8-K Items (`$0.005`/item)](https://apify.com/the_magic_dragon/sec-edgar-filings-mcp): Ticker/CIK lookup, `10-K`/`10-Q`/`8-K` filings with decoded 8-K Item descriptions and archive links. Tool: `fetch_sec_edgar_filings`.
+- [AU Domain Entity & RDAP Intelligence (`$0.006`/domain)](https://apify.com/the_magic_dragon/au-domain-entity-rdap-mcp): Official IANA/auDA RDAP legal entities, ACN/ABN, and MX/NS/SPF fingerprints. Tool: `enrich_au_domain_rdap`.
+- [AU ASX Filings & Gov Tenders/Datasets (`$0.005`/item)](https://apify.com/the_magic_dragon/au-asx-gov-filings-mcp): Price-sensitive ASX disclosures + WA/QLD/Federal `data.gov.au` CKAN search failover. Tool: `fetch_au_asx_gov_filings`.
+
+## Connect via Hosted Apify MCP Gateway
+
+```text
+https://mcp.apify.com/?actors=the_magic_dragon/b2b-email-deliverability-mcp,the_magic_dragon/au-domain-entity-rdap-mcp,the_magic_dragon/au-asx-gov-filings-mcp,the_magic_dragon/web-security-tls-headers-mcp,the_magic_dragon/sec-edgar-filings-mcp,the_magic_dragon/b2b-tech-stack-cms-detector-mcp,the_magic_dragon/github-oss-lead-intel-mcp,the_magic_dragon/saas-robots-sitemap-llms-audit-mcp,the_magic_dragon/pypi-npm-package-health-mcp
+```

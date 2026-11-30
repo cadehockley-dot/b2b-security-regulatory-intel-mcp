@@ -1,0 +1,71 @@
+name: Weekly Audience & Portfolio Health Monitor
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * 1'
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Audit Live Apify Store, GitHub Pages, MCP Registry & Open PRs
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+
+          def fetch_json(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "b2b-mcp-weekly-monitor/1.0"})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return r.status, json.loads(r.read().decode("utf-8"))
+
+          def head_status(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "b2b-mcp-weekly-monitor/1.0"})
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      return r.status
+              except urllib.error.HTTPError as e:
+                  return e.code
+
+          lines = ["## Weekly MCP & Apify Store Growth Report", ""]
+
+          # 1. Apify Store stats
+          _, store = fetch_json("https://api.apify.com/v2/store?username=the_magic_dragon&limit=20")
+          actors = store.get("data", {}).get("items", [])
+          lines.append(f"### Apify Storefront ({len(actors)} live Actors)")
+          lines.append("| Actor | Notice | Runs | Users (30d) | Bookmarks |")
+          lines.append("| --- | --- | ---: | ---: | ---: |")
+          for a in sorted(actors, key=lambda x: x.get("name", "")):
+              st = a.get("stats", {})
+              lines.append(f"| `{a.get('name')}` | `{a.get('notice')}` | {st.get('totalRuns', 0)} | {st.get('totalUsers30Days', 0)} | {st.get('bookmarkCount', 0)} |")
+
+          # 2. GitHub Pages URLs
+          lines.append("")
+          lines.append("### GitHub Pages Discovery Endpoints")
+          for path in ["", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt"]:
+              u = f"https://cadehockley-dot.github.io/b2b-security-regulatory-intel-mcp/{path}"
+              lines.append(f"- `{u}` -> HTTP `{head_status(u)}`")
+
+          # 3. Official MCP Registry
+          lines.append("")
+          lines.append("### Official MCP Registry")
+          reg_st, reg = fetch_json("https://registry.modelcontextprotocol.io/v0/servers?search=cadehockley-dot")
+          servers = reg.get("servers", []) if isinstance(reg, dict) else []
+          lines.append(f"- Registry query HTTP `{reg_st}`, entries matched: `{len(servers)}`")
+
+          # 4. Open Awesome MCP PRs
+          lines.append("")
+          lines.append("### Open Directory Pull Requests")
+          for repo, pr in [("punkpeye/awesome-mcp-servers", 20831), ("jaw9c/awesome-remote-mcp-servers", 2871)]:
+              _, prd = fetch_json(f"https://api.github.com/repos/{repo}/pulls/{pr}")
+              lines.append(f"- `{repo}#{pr}`: state=`{prd.get('state')}`, mergeable=`{prd.get('mergeable')}`")
+
+          summary = "\n".join(lines) + "\n"
+          print(summary)
+          step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if step_summary:
+              with open(step_summary, "a", encoding="utf-8") as f:
+                  f.write(summary)
+          PY

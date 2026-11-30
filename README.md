@@ -4,6 +4,9 @@
 
 Zero-dependency Python Model Context Protocol (MCP) server bridging AI agents (Claude Desktop, Cursor, Windsurf, Cline, n8n) directly to **9 live public Apify Store Actors** by [`the_magic_dragon`](https://apify.com/the_magic_dragon).
 
+- **Docs & SEO Hub (`llms.txt` / `sitemap.xml`):** https://cadehockley-dot.github.io/b2b-security-regulatory-intel-mcp/
+- **Official MCP Registry ID:** `io.github.cadehockley-dot/b2b-security-regulatory-intel-mcp` (`ghcr.io/cadehockley-dot/b2b-security-regulatory-intel-mcp:1.2.1`)
+
 > **Hosted MCP Option (No Local Docker/Python Needed):**
 > Connect directly via Apify's hosted MCP gateway:
 > `https://mcp.apify.com/?actors=the_magic_dragon/b2b-email-deliverability-mcp,the_magic_dragon/web-security-tls-headers-mcp,the_magic_dragon/sec-edgar-filings-mcp,the_magic_dragon/au-domain-entity-rdap-mcp,the_magic_dragon/au-asx-gov-filings-mcp,the_magic_dragon/b2b-tech-stack-cms-detector-mcp,the_magic_dragon/github-oss-lead-intel-mcp,the_magic_dragon/saas-robots-sitemap-llms-audit-mcp,the_magic_dragon/pypi-npm-package-health-mcp`

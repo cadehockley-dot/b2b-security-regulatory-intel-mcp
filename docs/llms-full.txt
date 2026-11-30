@@ -1,0 +1,70 @@
+# B2B, Security & Regulatory Intelligence MCP Suite — Complete Reference
+
+Official Registry ID: `io.github.cadehockley-dot/b2b-security-regulatory-intel-mcp`
+Docker / OCI Image: `ghcr.io/cadehockley-dot/b2b-security-regulatory-intel-mcp:1.2.1`
+GitHub Repo (MIT): `https://github.com/cadehockley-dot/b2b-security-regulatory-intel-mcp`
+Apify Creator Page: `https://apify.com/the_magic_dragon`
+
+## 1. Architecture & Billing Guarantees
+
+- **Zero Browser Overhead:** Every backing Actor runs pure Python 3.12 (`256 MB` RAM default, `300s` timeout) using sockets, DNS, and official REST/RDAP/CKAN APIs. Verified Apify Cloud execution times range from `3.08s` to `4.34s`.
+- **Zero-Charge Guard on Bad Inputs:** Malformed hostnames/URLs/packages, unknown tickers (`404`), and rate-limited upstreams return structured diagnostic dataset rows without triggering `Actor.charge()`.
+- **Store Tier Discounts (`PAY_PER_EVENT`):**
+  - Free (`FREE`): Base rate (`$0.004`–`$0.006` per valid item)
+  - Starter (`BRONZE`): ~15%–16% off (`$0.0034` / `$0.0042` / `$0.0051`)
+  - Scale (`SILVER`): 30% off (`$0.0028` / `$0.0035` / `$0.0042`)
+  - Business (`GOLD`) & Enterprise (`PLATINUM`/`DIAMOND`): 45%–46% off (`$0.0022` / `$0.0027` / `$0.0033`)
+- **Context-Budget Protection:** `conciseMcpMode: true` and `maxItems` caps prevent token overflow inside Claude Desktop, Cursor, Windsurf, Cline, and LangGraph.
+
+## 2. All 9 Actors, Public Tasks & Input Schemas
+
+### 1) `audit_email_deliverability` (`the_magic_dragon/b2b-email-deliverability-mcp`)
+- Store URL: https://apify.com/the_magic_dragon/b2b-email-deliverability-mcp
+- Public Task (`audit-b2b-email-deliverability`, `t8Rvn7JU6y8Q5riJv`): https://console.apify.com/actors/tasks/t8Rvn7JU6y8Q5riJv
+- Key inputs: `domains` (`string[]`, required), `dkimSelectors` (`string[]`), `followSpfIncludes` (`bool`, default `true`), `conciseMcpMode` (`bool`, default `true`), `concurrency` (`1..20`).
+
+### 2) `audit_web_security_tls` (`the_magic_dragon/web-security-tls-headers-mcp`)
+- Store URL: https://apify.com/the_magic_dragon/web-security-tls-headers-mcp
+- Public Task (`audit-website-tls-security-headers`, `3dclu33sVVNU2WRhK`): https://console.apify.com/actors/tasks/3dclu33sVVNU2WRhK
+- Key inputs: `hosts` (`string[]`, required), `port` (`443`), `timeoutSeconds` (`10`), `checkSecurityTxt` (`true`), `checkCaaDns` (`true`), `maxItems` (`1..500`).
+
+### 3) `fingerprint_b2b_tech_stack` (`the_magic_dragon/b2b-tech-stack-cms-detector-mcp`)
+- Store URL: https://apify.com/the_magic_dragon/b2b-tech-stack-cms-detector-mcp
+- Public Task (`detect-saas-tech-stack-cms`, `y4jZOm3YD5C57j6k4`): https://console.apify.com/actors/tasks/y4jZOm3YD5C57j6k4
+- Key inputs: `urls` (`string[]`, required), `timeoutSeconds` (`12`), `maxHtmlBytes` (`524288`), `extractPublicContacts` (`true`), `conciseMcpMode` (`true`).
+
+### 4) `audit_saas_ai_crawlability` (`the_magic_dragon/saas-robots-sitemap-llms-audit-mcp`)
+- Store URL: https://apify.com/the_magic_dragon/saas-robots-sitemap-llms-audit-mcp
+- Public Task (`audit-saas-robots-llms-crawlability`, `RYWG5yhvVSy0FgTnG`): https://console.apify.com/actors/tasks/RYWG5yhvVSy0FgTnG
+- Key inputs: `domains` (`string[]`, required), `timeoutSeconds` (`12`), `checkLlmsTxt` (`true`), `checkSitemap` (`true`), `conciseMcpMode` (`true`).
+
+### 5) `enrich_github_oss_repo` (`the_magic_dragon/github-oss-lead-intel-mcp`)
+- Store URL: https://apify.com/the_magic_dragon/github-oss-lead-intel-mcp
+- Public Task (`enrich-github-oss-repo-leads`, `EAqZ8JN79luTXHhEg`): https://console.apify.com/actors/tasks/EAqZ8JN79luTXHhEg
+- Key inputs: `repos` (`string[]`, required), `githubToken` (`string`, secret), `includeOwnerProfile` (`true`), `includeLatestRelease` (`true`), `conciseMcpMode` (`true`).
+
+### 6) `analyze_pypi_npm_package` (`the_magic_dragon/pypi-npm-package-health-mcp`)
+- Store URL: https://apify.com/the_magic_dragon/pypi-npm-package-health-mcp
+- Public Task (`analyze-pypi-npm-package-health`, `kgi1L0qOBSKHMp9bq`): https://console.apify.com/actors/tasks/kgi1L0qOBSKHMp9bq
+- Key inputs: `packages` (`string[]` as `pypi:<pkg>` or `npm:<pkg>`, required), `timeoutSeconds` (`12`), `includeDownloadStats` (`true`), `conciseMcpMode` (`true`).
+
+### 7) `fetch_sec_edgar_filings` (`the_magic_dragon/sec-edgar-filings-mcp`)
+- Store URL: https://apify.com/the_magic_dragon/sec-edgar-filings-mcp
+- Public Task (`fetch-sec-edgar-10k-8k-filings`, `ABQLXQTcG0xSnlLNK`): https://console.apify.com/actors/tasks/ABQLXQTcG0xSnlLNK
+- Key inputs: `tickersOrCiks` (`string[]`, required), `forms` (`["10-K","10-Q","8-K"]`), `sinceDate` (`YYYY-MM-DD`), `maxItems` (`1..100`), `userAgent`.
+
+### 8) `enrich_au_domain_rdap` (`the_magic_dragon/au-domain-entity-rdap-mcp`)
+- Store URL: https://apify.com/the_magic_dragon/au-domain-entity-rdap-mcp
+- Public Task (`enrich-au-company-domains-rdap`, `50wSSz7kwenvBKJWh`): https://console.apify.com/actors/tasks/50wSSz7kwenvBKJWh
+- Key inputs: `domains` (`string[]`, required), `includeDnsFingerprint` (`true`), `conciseMcpMode` (`true`), `concurrency` (`1..10`).
+
+### 9) `fetch_au_asx_gov_filings` (`the_magic_dragon/au-asx-gov-filings-mcp`)
+- Store URL: https://apify.com/the_magic_dragon/au-asx-gov-filings-mcp
+- Public Task (`monitor-asx-company-announcements`, `s2BDtQafMEk16xne5`): https://console.apify.com/actors/tasks/s2BDtQafMEk16xne5
+- Key inputs: `mode` (`"asx_announcements"` or `"gov_tenders_datasets"`, required), `tickers`, `marketSensitiveOnly`, `query`, `jurisdiction`, `maxItems`, `conciseMcpMode`.
+
+## 3. Ready-to-Import n8n Workflow Templates
+
+1. `n8n_b2b_lead_qualification_deliverability.json`: https://github.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/blob/main/n8n/n8n_b2b_lead_qualification_deliverability.json
+2. `n8n_sec_asx_material_alerts.json`: https://github.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/blob/main/n8n/n8n_sec_asx_material_alerts.json
+3. `n8n_devtools_oss_ai_supply_chain_audit.json`: https://github.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/blob/main/n8n/n8n_devtools_oss_ai_supply_chain_audit.json

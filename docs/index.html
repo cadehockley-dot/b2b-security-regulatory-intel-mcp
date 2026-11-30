@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B2B, Security &amp; Regulatory Intel — 9 Browser-Free MCP Tools on Apify</title>
+  <meta name="description" content="Nine fast 256 MB Apify Pay-per-Event MCP Actors for B2B email deliverability (SPF/DKIM/DMARC), TLS security headers, tech stack detection, SEC EDGAR, AU RDAP/ASX, GitHub OSS intel, llms.txt audits, and PyPI/npm supply-chain risk." />
+  <meta property="og:title" content="B2B, Security &amp; Regulatory Intel — 9 MCP Tools" />
+  <meta property="og:description" content="Zero-dependency Python MCP server + 9 browser-free 256 MB Apify Actors (~3-4s/run, zero charge on invalid input) + 3 n8n templates." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cadehockley-dot.github.io/b2b-security-regulatory-intel-mcp/" />
+  <link rel="canonical" href="https://cadehockley-dot.github.io/b2b-security-regulatory-intel-mcp/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "B2B, Security & Regulatory Intelligence MCP Server",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cross-platform",
+    "url": "https://cadehockley-dot.github.io/b2b-security-regulatory-intel-mcp/",
+    "codeRepository": "https://github.com/cadehockley-dot/b2b-security-regulatory-intel-mcp",
+    "license": "https://opensource.org/licenses/MIT",
+    "description": "Zero-dependency Python MCP server bridging AI agents to 9 live browser-free Apify Pay-per-Event Actors for B2B RevOps, AppSec, regulatory filings, and OSS supply-chain intelligence."
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1020; --panel:#121933; --border:#25315c; --text:#e8eefc; --muted:#9fb0db; --accent:#58d5ff; --accent2:#7c5cff; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 64px; }
+    header { padding: 28px; border-radius: 18px; background: linear-gradient(135deg, #121a3a, #172554); border: 1px solid var(--border); margin-bottom: 32px; }
+    h1 { margin: 0 0 10px; font-size: 2rem; line-height: 1.2; }
+    .sub { color: var(--muted); margin: 0 0 18px; font-size: 1.05rem; }
+    .pills { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-block; padding: 9px 15px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; background: var(--accent2); color: #fff; }
+    .btn.alt { background: #1a2448; border: 1px solid var(--border); color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display:flex; flex-direction:column; gap:10px; }
+    .card-head { display:flex; align-items:center; gap:12px; }
+    .card-head img { width: 48px; height: 48px; border-radius: 10px; flex-shrink:0; }
+    .card h3 { margin:0; font-size: 1.02rem; }
+    .price { font-size: 0.82rem; color: var(--accent); font-weight: 600; }
+    .card p { margin:0; color: var(--muted); font-size: 0.9rem; flex-grow:1; }
+    pre { background: #070b16; border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-x: auto; font-size: 0.85rem; color: #cde2ff; }
+    h2 { margin: 32px 0 14px; font-size: 1.35rem; }
+    footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>B2B, Security &amp; Regulatory Intelligence MCP Suite</h1>
+      <p class="sub"><strong>9 browser-free Apify Pay-per-Event Actors</strong> + zero-dependency Python MCP server + 3 ready-to-import n8n workflows. Every Actor runs in <strong>256 MB RAM</strong> (~3–4s), charges <strong>$0.00 on invalid inputs</strong>, and includes automatic Starter/Scale/Business tier discounts (15%–46% off).</p>
+      <div class="pills">
+        <a class="btn" href="https://apify.com/the_magic_dragon">Browse Apify Storefront</a>
+        <a class="btn alt" href="https://github.com/cadehockley-dot/b2b-security-regulatory-intel-mcp">GitHub Repo (MIT)</a>
+        <a class="btn alt" href="https://glama.ai/mcp/servers/cadehockley-dot/b2b-security-regulatory-intel-mcp">Glama MCP Listing</a>
+        <a class="btn alt" href="./llms.txt">llms.txt</a>
+      </div>
+    </header>
+
+    <h2>All 9 Live Public Apify Actors</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-head">
+          <img src="https://raw.githubusercontent.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/main/icons/b2b-email-deliverability-mcp.png" alt="B2B Email Deliverability icon" />
+          <div><h3>B2B Email Deliverability &amp; DNS</h3><div class="price">$0.004 / domain · domain-audited</div></div>
+        </div>
+        <p>True recursive RFC 7208 SPF resolution (10-lookup ceiling + cycle detection), MX providers, DKIM selectors, DMARC alignment, MTA-STS, TLS-RPT, and BIMI.</p>
+        <div><a href="https://apify.com/the_magic_dragon/b2b-email-deliverability-mcp">Open Actor →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <img src="https://raw.githubusercontent.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/main/icons/web-security-tls-headers-mcp.png" alt="Web Security TLS Headers icon" />
+          <div><h3>Web Security, TLS &amp; Headers</h3><div class="price">$0.004 / host · host-audited</div></div>
+        </div>
+        <p>Direct SNI TLS handshake, X.509 expiry countdown, HSTS/CSP/XFO/XCTO/Referrer-Policy headers, RFC 9116 <code>security.txt</code>, and DNS CAA posture (<code>A+</code>–<code>F</code>).</p>
+        <div><a href="https://apify.com/the_magic_dragon/web-security-tls-headers-mcp">Open Actor →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <img src="https://raw.githubusercontent.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/main/icons/b2b-tech-stack-cms-detector-mcp.png" alt="B2B Tech Stack Detector icon" />
+          <div><h3>B2B Tech Stack &amp; CMS Detector</h3><div class="price">$0.005 / site · site-fingerprinted</div></div>
+        </div>
+        <p>Single-GET fingerprinting across CMS/frameworks, CRM/marketing tags, payment processors, CDN/hosting, ATS hiring pages, and public contacts.</p>
+        <div><a href="https://apify.com/the_magic_dragon/b2b-tech-stack-cms-detector-mcp">Open Actor →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <img src="https://raw.githubusercontent.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/main/icons/saas-robots-sitemap-llms-audit-mcp.png" alt="SaaS robots and llms.txt Audit icon" />
+          <div><h3>SaaS robots.txt, Sitemap &amp; llms.txt</h3><div class="price">$0.004 / site · site-audited</div></div>
+        </div>
+        <p>AI crawler policy matrix (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot), gzip/XML sitemap validation, and <code>/llms.txt</code> verification filtering SPA HTML catch-alls.</p>
+        <div><a href="https://apify.com/the_magic_dragon/saas-robots-sitemap-llms-audit-mcp">Open Actor →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <img src="https://raw.githubusercontent.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/main/icons/github-oss-lead-intel-mcp.png" alt="GitHub OSS Lead Intel icon" />
+          <div><h3>GitHub OSS Lead &amp; Repo Health</h3><div class="price">$0.005 / repo · repo-enriched</div></div>
+        </div>
+        <p>0–100 activity health score, commercial GTM signals (homepage, license, push recency), org/maintainer profiles, latest release metadata, and languages.</p>
+        <div><a href="https://apify.com/the_magic_dragon/github-oss-lead-intel-mcp">Open Actor →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <img src="https://raw.githubusercontent.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/main/icons/pypi-npm-package-health-mcp.png" alt="PyPI npm Package Health icon" />
+          <div><h3>PyPI &amp; npm Package Supply-Chain</h3><div class="price">$0.004 / pkg · package-analyzed</div></div>
+        </div>
+        <p>Release staleness, deprecated/yanked flags, single-maintainer bus-factor concentration risk, license hygiene, and 30-day downloads.</p>
+        <div><a href="https://apify.com/the_magic_dragon/pypi-npm-package-health-mcp">Open Actor →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <img src="https://raw.githubusercontent.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/main/icons/sec-edgar-filings-mcp.png" alt="SEC EDGAR Filings icon" />
+          <div><h3>SEC EDGAR 10-K, 10-Q &amp; 8-K</h3><div class="price">$0.005 / item · sec-filing-item</div></div>
+        </div>
+        <p>Automatic ticker-to-CIK resolution, compliant SEC Fair Access pacing, decoded 8-K Item descriptions (<code>2.02</code>, <code>5.02</code>, etc.), and direct archive URLs.</p>
+        <div><a href="https://apify.com/the_magic_dragon/sec-edgar-filings-mcp">Open Actor →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <img src="https://raw.githubusercontent.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/main/icons/au-domain-entity-rdap-mcp.png" alt="AU Domain Entity RDAP icon" />
+          <div><h3>AU Domain Entity &amp; RDAP</h3><div class="price">$0.006 / domain · entity-enriched</div></div>
+        </div>
+        <p>Official IANA/auDA RDAP lookups returning Australian registrant corporate names and ACN/ABN numbers combined with MX/NS/SPF fingerprints.</p>
+        <div><a href="https://apify.com/the_magic_dragon/au-domain-entity-rdap-mcp">Open Actor →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <img src="https://raw.githubusercontent.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/main/icons/au-asx-gov-filings-mcp.png" alt="AU ASX & Gov Datasets icon" />
+          <div><h3>AU ASX Filings &amp; Gov Datasets</h3><div class="price">$0.005 / item · intelligence-item</div></div>
+        </div>
+        <p>Price-sensitive ASX announcements plus WA, QLD, and Federal <code>data.gov.au</code> CKAN failover under strict <code>maxItems</code> caps.</p>
+        <div><a href="https://apify.com/the_magic_dragon/au-asx-gov-filings-mcp">Open Actor →</a></div>
+      </div>
+    </div>
+
+    <h2>Connect All 9 Tools in One MCP Client Config</h2>
+    <pre>{
+  "mcpServers": {
+    "b2b-security-regulatory-intel": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.apify.com/?actors=the_magic_dragon/b2b-email-deliverability-mcp,the_magic_dragon/au-domain-entity-rdap-mcp,the_magic_dragon/au-asx-gov-filings-mcp,the_magic_dragon/web-security-tls-headers-mcp,the_magic_dragon/sec-edgar-filings-mcp,the_magic_dragon/b2b-tech-stack-cms-detector-mcp,the_magic_dragon/github-oss-lead-intel-mcp,the_magic_dragon/saas-robots-sitemap-llms-audit-mcp,the_magic_dragon/pypi-npm-package-health-mcp",
+        "--header",
+        "Authorization: Bearer ${APIFY_TOKEN}"
+      ]
+    }
+  }
+}</pre>
+
+    <h2>Importable n8n Workflow Templates</h2>
+    <ul>
+      <li><a href="https://github.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/blob/main/n8n/n8n_b2b_lead_qualification_deliverability.json">B2B Lead Qualification &amp; Deliverability Gate</a></li>
+      <li><a href="https://github.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/blob/main/n8n/n8n_sec_asx_material_alerts.json">SEC 8-K &amp; ASX Material Alerts</a></li>
+      <li><a href="https://github.com/cadehockley-dot/b2b-security-regulatory-intel-mcp/blob/main/n8n/n8n_devtools_oss_ai_supply_chain_audit.json">DevTools OSS, llms.txt &amp; PyPI/npm Risk Audit</a></li>
+    </ul>
+
+    <footer>
+      Official MCP Registry ID: <code>io.github.cadehockley-dot/b2b-security-regulatory-intel-mcp</code> · Container: <code>ghcr.io/cadehockley-dot/b2b-security-regulatory-intel-mcp:1.2.1</code> · MIT License
+    </footer>
+  </div>
+</body>
+</html>
